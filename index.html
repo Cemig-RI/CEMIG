@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>CMIG4 · Cotação</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d7bff'/%3E%3Ctext x='32' y='41' font-size='28' font-weight='700' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3ECM%3C/text%3E%3C/svg%3E">
+<title>CMIG3 · Cotação</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d7bff'/%3E%3Ctext x='32' y='41' font-size='28' font-weight='700' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3EC3%3C/text%3E%3C/svg%3E">
 <style>
   :root{
     --bg:#070b13; --panel:#0f1624; --panel-2:#0b1220; --line:#1b2740;
@@ -128,7 +128,7 @@
     <div class="brand">
       <div class="logo" aria-hidden="true">CM</div>
       <div>
-        <h1>CMIG4 <small>B3 · PN</small></h1>
+        <h1>CMIG3 <small>B3 · ON</small></h1>
         <p id="company">Companhia Energética de Minas Gerais — Cemig</p>
       </div>
     </div>
@@ -236,7 +236,7 @@
 
   /* ===================== CONFIGURAÇÃO ===================== */
   const CONFIG = {
-    SYMBOL: 'CMIG4',
+    SYMBOL: 'CMIG3',
     API_BASE: 'https://brapi.dev/api/quote/',
     TOKEN: '',                    // opcional: cole aqui o seu token da brapi.dev (ou use a engrenagem na página)
     REFRESH_SECONDS: 30,          // atualização durante o pregão
@@ -252,6 +252,8 @@
     '1y':  { label: '1 ano',   range: '1y',  interval: '1d'  },
   };
 
+  // Estas chaves são as mesmas da página da CMIG4: se as duas páginas estiverem no mesmo site,
+  // o token e a frequência de atualização salvos em uma delas também valem para a outra.
   const KEY_TOKEN = 'cmig4.brapi.token';
   const KEY_INTERVAL = 'cmig4.refresh';
 
@@ -330,7 +332,7 @@
     timer: null,
     nextAt: null,
   };
-  const demo = { timer: null, price: 10, prev: 9.92, open: 10, high: 10, low: 10, volume: 0 };
+  const demo = { timer: null, price: 13, prev: 12.84, open: 13, high: 13, low: 13, volume: 0 };
   const chart = { hover: null };
   let chartGeom = null;
   let selectSeq = 0;
@@ -908,12 +910,12 @@
     const price = round2(demo.price);
     demo.high = Math.max(demo.high, price);
     demo.low = Math.min(demo.low, price);
-    demo.volume += Math.round(Math.random() * 40000);
+    demo.volume += Math.round(Math.random() * 6000);
     const change = round2(price - demo.prev);
     applyQuote({
       price, prev: demo.prev, change, pct: round2((change / demo.prev) * 100),
       open: demo.open, high: demo.high, low: demo.low, volume: demo.volume,
-      time: Date.now(), name: 'Cemig PN · dados simulados',
+      time: Date.now(), name: 'Cemig ON · dados simulados',
       mcap: null, pe: null, eps: null, lo52: null, hi52: null, history: null,
     });
   }
@@ -927,7 +929,7 @@
     state.quote = null; state.hist = {}; chart.hover = null;
     clearDisplay();
 
-    demo.prev = 9.92;
+    demo.prev = 12.84;
     let p = demo.prev;
     const now = Date.now();
     const pts = [];
@@ -940,7 +942,7 @@
     demo.open = pts[0].p;
     demo.high = Math.max.apply(null, pts.map((x) => x.p));
     demo.low = Math.min.apply(null, pts.map((x) => x.p));
-    demo.volume = 4200000;
+    demo.volume = 380000;
 
     state.range = '1d'; renderTabs();
     demoTick();
